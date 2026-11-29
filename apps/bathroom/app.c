@@ -17,12 +17,6 @@ void main(void)
 	GPIO_InitStruct.GPIO_Speed = GPIO_Speed_50MHz;
 	GPIO_Init(GPIOD, &GPIO_InitStruct);
 
-	// ван-туал
-	// -TRBS3 sens/D3 ctrl
-	// -TRBS2 sens/D2 ctrl
-	// - D1 ctrl
-	// - D0 ctrl
-
 	GPIO_InitStruct.GPIO_Pin = GPIO_Pin_2 | GPIO_Pin_13 | GPIO_Pin_14; // D0, D2, D3
 	GPIO_Init(GPIOB, &GPIO_InitStruct);
 
@@ -56,8 +50,8 @@ void main(void)
 				if(mon_load_sw_time >= 40000) // 2half-period
 				{
 					static uint8_t sw_state_prev = 0;
-					OD_RAM.x6107_sw_state.sw_state = ((mon_load_sw_cnt[0] > MON_LOAD_THRS_US) << 0) | //
-													 ((mon_load_sw_cnt[1] > MON_LOAD_THRS_US) << 1);  //
+					OD_RAM.x6107_sw_state.sw_state = ((mon_load_sw_cnt[0] > MON_LOAD_THRS_US) << 0) | // toilet
+													 ((mon_load_sw_cnt[1] > MON_LOAD_THRS_US) << 1);  // bath
 					if(sw_state_prev != OD_RAM.x6107_sw_state.sw_state)
 					{
 						sw_state_prev = OD_RAM.x6107_sw_state.sw_state;
@@ -70,10 +64,10 @@ void main(void)
 				if(!(PIN_GET_(GPIOB, 11))) mon_load_sw_cnt[1] += diff_us; //
 			}
 
-			PIN_WR_(GPIOB, 2, OD_RAM.x7000_sw_ctrl.sw_ctrl & (1 << 0));	 //
-			PIN_WR_(GPIOC, 15, OD_RAM.x7000_sw_ctrl.sw_ctrl & (1 << 1)); //
-			PIN_WR_(GPIOB, 13, OD_RAM.x7000_sw_ctrl.sw_ctrl & (1 << 2)); //
-			PIN_WR_(GPIOB, 14, OD_RAM.x7000_sw_ctrl.sw_ctrl & (1 << 3)); //
+			PIN_WR_(GPIOB, 2, OD_RAM.x7000_sw_ctrl.sw_ctrl & (1 << 0));	 // fan toilet
+			PIN_WR_(GPIOC, 15, OD_RAM.x7000_sw_ctrl.sw_ctrl & (1 << 1)); // fan bath
+			PIN_WR_(GPIOB, 13, OD_RAM.x7000_sw_ctrl.sw_ctrl & (1 << 2)); // toilet light
+			PIN_WR_(GPIOB, 14, OD_RAM.x7000_sw_ctrl.sw_ctrl & (1 << 3)); // bath light
 		}
 		CAN_LOOP_POST()
 	}

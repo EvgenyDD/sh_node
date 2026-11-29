@@ -80,7 +80,7 @@ static uint8_t setpoint_pkt[] = {QQ, ZZ, PB_VAILLANT, SB_10, 9 /* len*/,
 #define PKT_POLL_DELAY 500
 #define SETPOINT_INTERVAL 60000
 
-static bool trx_enabled = false;
+static bool trx_enabled = false, control_enabled = false;
 static volatile bool force_set_params = false;
 
 static volatile uint32_t pkt_idx = 0;
@@ -596,10 +596,12 @@ void ebus_poll(uint32_t diff_ms)
 		if(setpoint_tmr == 0 || force_set_params)
 		{
 			PRINTF("send setpoint (force: %d)", force_set_params);
-			// if(ebus_send(setpoint_pkt, setpoint_pkt[4] + 5) == 0)
-			if(1)
+			int sts = 0;
+			if(control_enabled) sts = ebus_send(setpoint_pkt, setpoint_pkt[4] + 5);
+			if(sts == 0)
 			{
-				// switch_ph_now(PH_WAIT_SYN_TO_TX);
+				if(control_enabled) switch_ph_now(PH_WAIT_SYN_TO_TX);
+				if(control_enabled) boiler.ok_pkt_tx_cmd++;
 				force_set_params = false;
 				setpoint_tmr = SETPOINT_INTERVAL;
 				if(pkt_req_tmr < PKT_POLL_DELAY) pkt_req_tmr = PKT_POLL_DELAY;
@@ -617,6 +619,7 @@ void ebus_poll(uint32_t diff_ms)
 			if(ebus_send(poll_packets[pkt_idx], poll_packets[pkt_idx][4] + 5) == 0)
 			{
 				switch_ph_now(PH_WAIT_SYN_TO_TX);
+				boiler.ok_pkt_tx++;
 
 				active_pkt_idx = pkt_idx;
 				pkt_waiting_save = true;
@@ -643,9 +646,9 @@ void ebus_poll(uint32_t diff_ms)
 	}
 }
 
-void ebus_enable(bool state)
+void ebus_enable(bool en, bool en_control)
 {
-	if(!trx_enabled && state)
+	if(!trx_enabled && en)
 	{
 		pkt_idx = 0;
 		pkt_req_tmr = PKT_POLL_INTERVAL;
@@ -653,7 +656,8 @@ void ebus_enable(bool state)
 		force_set_params = false;
 		pkt_waiting_save = false;
 	}
-	trx_enabled = state;
+	control_enabled = en_control;
+	trx_enabled = en;
 }
 
 int ebus_send(const uint8_t *data, uint32_t len)

@@ -25,12 +25,12 @@ typedef struct
 {
 	uint32_t err[PH_CNT];
 	uint32_t err_ovf, err_nak, err_unknw_resp, err_big_sz, err_crc, err_sent_setpoint;
-	uint32_t ok_ack, ok_pkt_rx, ok_cmd_pkt_rx;
+	uint32_t ok_ack, ok_pkt_rx, ok_cmd_pkt_rx, ok_pkt_tx, ok_pkt_tx_cmd;
 } boiler_t;
 
 void ebus_init(void);
 void ebus_poll(uint32_t diff_ms);
-void ebus_enable(bool state);
+void ebus_enable(bool en, bool en_control);
 int ebus_send(const uint8_t *data, uint32_t len);
 
 void ebus_set_flow_temp(uint8_t flow_temp);
