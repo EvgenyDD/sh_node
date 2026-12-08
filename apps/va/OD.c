@@ -165,10 +165,12 @@ OD_ATTR_RAM OD_RAM_t OD_RAM = {
     .x6114_ebus_ok_cnt = {0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000},
     .x7000__obj2 = 0x00000000,
     .x7001_ebus_setp = {
-        .highestSub_indexSupported = 0x03,
+        .highestSub_indexSupported = 0x05,
         .mode = 0x00,
         .flow_temp = 0x32,
-        .hwc_temp = 0x28
+        .hwc_temp = 0x28,
+        .hc_dis = 0x00,
+        .hwc_dis = 0x00
     },
     .x8200_ebus_cmd = {
         .highestSub_indexSupported = 0x01,
@@ -223,7 +225,7 @@ typedef struct {
     OD_obj_array_t o_6113_ebus_err_cnt;
     OD_obj_array_t o_6114_ebus_ok_cnt;
     OD_obj_var_t o_7000__obj2;
-    OD_obj_record_t o_7001_ebus_setp[4];
+    OD_obj_record_t o_7001_ebus_setp[6];
     OD_obj_record_t o_8200_ebus_cmd[2];
 } ODObjs_t;
 
@@ -901,6 +903,18 @@ static CO_PROGMEM ODObjs_t ODObjs = {
             .subIndex = 3,
             .attribute = ODA_SDO_RW,
             .dataLength = 1
+        },
+        {
+            .dataOrig = &OD_RAM.x7001_ebus_setp.hc_dis,
+            .subIndex = 4,
+            .attribute = ODA_SDO_RW,
+            .dataLength = 1
+        },
+        {
+            .dataOrig = &OD_RAM.x7001_ebus_setp.hwc_dis,
+            .subIndex = 5,
+            .attribute = ODA_SDO_RW,
+            .dataLength = 1
         }
     },
     .o_8200_ebus_cmd = {
@@ -965,7 +979,7 @@ static OD_ATTR_OD OD_entry_t ODList[] = {
     {0x6113, 0x07, ODT_ARR, &ODObjs.o_6113_ebus_err_cnt, NULL},
     {0x6114, 0x06, ODT_ARR, &ODObjs.o_6114_ebus_ok_cnt, NULL},
     {0x7000, 0x01, ODT_VAR, &ODObjs.o_7000__obj2, NULL},
-    {0x7001, 0x04, ODT_REC, &ODObjs.o_7001_ebus_setp, NULL},
+    {0x7001, 0x06, ODT_REC, &ODObjs.o_7001_ebus_setp, NULL},
     {0x8200, 0x02, ODT_REC, &ODObjs.o_8200_ebus_cmd, NULL},
     {0x0000, 0x00, 0, NULL, NULL}
 };

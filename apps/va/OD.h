@@ -16,7 +16,7 @@
 
         Created:      23.11.2020 14:00:00
         Created By:   
-        Modified:     29.11.2026 11:21:32
+        Modified:     20.10.2026 17:34:12
         Modified By:  
 
     Device Info:
@@ -215,6 +215,8 @@ typedef struct {
         uint8_t mode;
         uint8_t flow_temp;
         uint8_t hwc_temp;
+        uint8_t hc_dis;
+        uint8_t hwc_dis;
     } x7001_ebus_setp;
     struct {
         uint8_t highestSub_indexSupported;
