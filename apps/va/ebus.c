@@ -78,7 +78,7 @@ static uint8_t setpoint_pkt[] = {QQ, ZZ, PB_VAILLANT, SB_10, 9 /* len*/,
 
 #define PKT_POLL_INTERVAL 5000
 #define PKT_POLL_DELAY 500
-#define SETPOINT_INTERVAL 60000
+#define SETPOINT_INTERVAL 20000
 
 static bool trx_enabled = false, control_enabled = false;
 static volatile bool force_set_params = false;
