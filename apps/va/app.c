@@ -43,7 +43,7 @@ void main(void)
 				if(ebus_prev_en != OD_RAM.x8200_ebus_cmd.enable)
 				{
 					ebus_prev_en = OD_RAM.x8200_ebus_cmd.enable;
-					ebus_enable(OD_RAM.x8200_ebus_cmd.enable);
+					ebus_enable(OD_RAM.x8200_ebus_cmd.enable > 0, OD_RAM.x8200_ebus_cmd.enable > 1);
 				}
 
 				for(uint32_t i = 0; i < PH_CNT; i++)
@@ -61,6 +61,8 @@ void main(void)
 				OD_RAM.x6114_ebus_ok_cnt[0] = boiler.ok_ack;
 				OD_RAM.x6114_ebus_ok_cnt[1] = boiler.ok_pkt_rx;
 				OD_RAM.x6114_ebus_ok_cnt[2] = boiler.ok_cmd_pkt_rx;
+				OD_RAM.x6114_ebus_ok_cnt[3] = boiler.ok_pkt_tx;
+				OD_RAM.x6114_ebus_ok_cnt[4] = boiler.ok_pkt_tx_cmd;
 			}
 		}
 		CAN_LOOP_POST()

@@ -16,7 +16,7 @@
 
         Created:      23.11.2020 14:00:00
         Created By:   
-        Modified:     20.10.2026 17:34:12
+        Modified:     29.11.2026 11:21:32
         Modified By:  
 
     Device Info:
@@ -60,7 +60,7 @@
 #define OD_CNT_ARR_6111 11
 #define OD_CNT_ARR_6112 15
 #define OD_CNT_ARR_6113 6
-#define OD_CNT_ARR_6114 3
+#define OD_CNT_ARR_6114 5
 
 
 /*******************************************************************************
